@@ -509,6 +509,7 @@
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   body.catalog-mode .grid { grid-template-columns: repeat(4, 1fr); }
+  body.catalog-mode .grid { grid-template-columns: repeat(4, 1fr); }
   body.show-catalog-sidebar .grid { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 1120px) {
     .grid, body.show-catalog-sidebar .grid { grid-template-columns: repeat(2, 1fr); }
@@ -544,7 +545,7 @@
     }
   }
 
-  
+  @media (max-width: 680px) {
     .layout { flex-direction: column; gap: 16px; }
     body.show-catalog-sidebar .mobile-filter-toggle { display: flex; }
     body.show-catalog-sidebar .sidebar { display: none; width: 100%; flex: none; }
@@ -749,11 +750,11 @@
   .price-sheet-img {
     width: 100%;
     height: auto;
-    max-height: 76vh;
+    max-height: 560px;
     object-fit: contain;
     display: block;
     margin: 0 auto;
-    border-radius: 16px;
+    border-radius: 14px;
     background: #FFFFFF;
     border: 1px solid #DCE8F5;
   }
@@ -764,12 +765,12 @@
   }
   @media (max-width: 768px) {
     .price-sheet-frame {
-      padding: 10px;
-      border-radius: 18px;
+      padding: 8px;
+      border-radius: 14px;
     }
     .price-sheet-img {
-      max-height: none;
-      border-radius: 12px;
+      max-height: 360px;
+      border-radius: 10px;
     }
   }
 
@@ -1236,7 +1237,7 @@
         <div id="brandFilters"></div>
       </div>
 
-      <div class="filter-group">
+           <div class="filter-group">
         <h3>Каталог засобів</h3>
 
         <div class="acc-item">
@@ -1251,14 +1252,12 @@
             <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'Фарбоване')">Шампунь зволожуючий</button>
           </div>
         </div>
-
         <div class="acc-item">
           <div class="acc-row">
             <button type="button" class="acc-cat-btn" onclick="filterByCategory('Кондиціонери')">Кондиціонери</button>
             <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-cond', this)">+</button>
           </div>
-          <div class="acc-sublist" id="sub-cond">
-          </div>
+          <div class="acc-sublist" id="sub-cond"></div>
         </div>
 
         <div class="acc-item">
@@ -1269,42 +1268,70 @@
           <div class="acc-sublist" id="sub-masks">
             <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Пошкоджене')">Відновлення пошкодженого</button>
             <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Сухе')">Інтенсивне зволоження</button>
+
           </div>
         </div>
-
         <div class="acc-item">
           <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Незмивний догляд')">Незмивний догляд</button>
-            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-leavein', this)">+</button>
+            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Спрей')">Термозахист спрей</button>
+            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-spray', this)">+</button>
           </div>
-          <div class="acc-sublist" id="sub-leavein">
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Незмивний догляд', 'Сухе')">Сухе / кінчики</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Незмивний догляд', 'Фарбоване')">Термозахист та блиск</button>
+          <div class="acc-sublist" id="sub-spray">
+          </div>
+         </div>
+        <div class="acc-item">
+                  <div class="acc-item">
+          <div class="acc-row">
+            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Олійка для кінчиків')">Олійка для кінчиків</button>
+            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-oil', this)">+</button>
+          </div>
+          <div class="acc-sublist" id="sub-oil">
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Олійка для кінчиків', 'СЛОВО_1')">УТОЧНЕННЯ_1</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Олійка для кінчиків', 'СЛОВО_2')">УТОЧНЕННЯ_2</button>
           </div>
         </div>
-
         <div class="acc-item">
           <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Трихологічний догляд')">Трихологічний догляд</button>
-            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-scalp', this)">+</button>
+            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Для фарбованого волосся')">Для фарбованого волосся</button>
+            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-colored', this)">+</button>
           </div>
-          <div class="acc-sublist" id="sub-scalp">
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithScalp('Трихологічний догляд', 'Жирна')">Жирна шкіра голови</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithScalp('Трихологічний догляд', 'Чутлива')">Чутлива шкіра голови</button>
+          <div class="acc-sublist" id="sub-colored">
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Для фарбованого волосся', 'СЛОВО_1')">УТОЧНЕННЯ_1</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Для фарбованого волосся', 'СЛОВО_2')">УТОЧНЕННЯ_2</button>
           </div>
         </div>
-
         <div class="acc-item">
           <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Додатковий догляд')">Додатковий догляд</button>
-            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-extra', this)">+</button>
+            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Шампунь для жирного типу шкіри')">Шампунь для жирного типу шкіри</button>
+            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-oily', this)">+</button>
           </div>
-          <div class="acc-sublist" id="sub-extra">
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Додатковий догляд', 'Пошкоджене')">Зміцнення та комплексний курс</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithScalp('Додатковий догляд', 'Жирна')">Баланс шкіри та коренів</button>
-          </div>
+          <div class="acc-sublist" id="sub-oily">
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Шампунь для жирного типу шкіри', 'СЛОВО_1')">УТОЧНЕННЯ_1</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Шампунь для жирного типу шкіри', 'СЛОВО_2')">УТОЧНЕННЯ_2</button>
+           </div>
         </div>
-      </div>
+        <div class="acc-item">
+          <div class="acc-row">
+            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Гребінець')">Гребінець </button>
+            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-oily', this)">+</button>
+          </div>
+          <div class="acc-sublist" id="sub-oily">
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Шампунь для жирного типу шкіри', 'СЛОВО_1')">УТОЧНЕННЯ_1</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Шампунь для жирного типу шкіри', 'СЛОВО_2')">УТОЧНЕННЯ_2</button>
+		  </div>
+		 </div>
+		  <div class="acc-item">
+          <div class="acc-row">
+            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист крем')">Термозахист крем </button>
+            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-oily', this)">+</button>
+          </div>
+          <div class="acc-sublist" id="sub-oily">
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Шампунь для жирного типу шкіри', 'СЛОВО_1')">УТОЧНЕННЯ_1</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithSearch('Шампунь для жирного типу шкіри', 'СЛОВО_2')">УТОЧНЕННЯ_2</button>
+		  </div>
+		 </div>
+		</div>
+	  
 
       <div class="filter-group">
         <h3>Тип волосся</h3>
@@ -1381,10 +1408,7 @@
       <button type="button" class="back-home-btn" onclick="handleHomeClick()">← Повернутись до догляду</button>
     </div>
     <div class="price-sheet-frame">
-      <div class="price-two-grid">
-        <img id="priceSheetImg1" src="images/price-list-1.jpg" alt="Прайс-лист Kisa — сторінка 1" class="price-sheet-img">
-        <img id="priceSheetImg2" src="images/price-list-2.jpg" alt="Прайс-лист Kisa — сторінка 2" class="price-sheet-img">
-      </div>
+       <div class="price-two-grid" id="priceGrid"></div>
     </div>
   </section>
 
@@ -1392,14 +1416,6 @@
     <div class="breadcrumbs">Головна / Відгуки</div>
     <div class="reviews-top-bar">
       <h1 style="margin:0;">Відгуки</h1>
-    </div>
-
-    <div class="upload-shot-bar">
-      <label class="upload-shot-label" for="reviewPhotoFile">
-        <span>+ Завантажити скрін переписки</span>
-      </label>
-      <input type="file" id="reviewPhotoFile" class="upload-shot-input" accept="image/*" multiple onchange="handleReviewPhotoFiles(event)">
-      <span class="reviews-count-pill" id="reviewsCountPill">0 скрінів</span>
     </div>
 
     <div class="reviews-list" id="reviewsList"></div>
@@ -1515,18 +1531,54 @@
 <script>
   const TELEGRAM_USERNAME = "Andreygpf12";
   const PRICE_SHEET_IMAGES = [
-    "images/price-list-1.jpg",
-    "images/price-list-2.jpg"
+    "images/photo_2026-12-02_14-40-22.jpg",
+	"images/photo_2026-12-02_14-40-08.jpg",
+    "images/photo_2026-12-02_13-59-07.jpg",
+  ];
+
+  // ВІДГУКИ: додавай шляхи до скрінів сюди, кожен з нової стрічки через кому
+  const REVIEW_IMAGES = [
+    "images/photo_2026-12-02_14-41-56.jpg",
+	"images/photo_2026-12-02_14-42-57.jpg",
+	"images/photo_2026-12-02_14-43-04.jpg",
+	"images/photo_2026-12-02_14-07-50.jpg",
+	"images/photo_2026-12-02_14-07-51.jpg",
+	"images/photo_2026-12-02_14-07-51 (2).jpg",
+	"images/photo_2026-12-02_14-47-19.jpg",
+	"images/photo_2026-12-02_14-47-29.jpg",
+	"images/photo_2026-12-02_14-47-45.jpg",
+	"images/photo_2026-12-02_14-47-55.jpg",
+	"images/photo_2026-12-02_14-48-05.jpg",
+	"images/photo_2026-12-02_14-48-16.jpg",
+	"images/photo_2026-12-02_14-48-48.jpg",
+	"images/photo_2026-12-02_14-48-58.jpg",
+	"images/photo_2026-12-02_14-49-48.jpg",
+	"images/photo_2026-12-02_14-50-15.jpg",
+	"images/photo_2026-12-02_14-50-32.jpg",
+	"images/photo_2026-12-02_14-51-56.jpg",
+	"images/photo_2026-12-02_14-52-03.jpg",
+	"images/photo_2026-12-02_14-52-09.jpg",
+	"images/photo_2026-12-02_14-52-16.jpg",
+	"images/photo_2026-12-02_14-52-30.jpg",
+	"images/photo_2026-12-02_14-53-16.jpg",
+	"images/photo_2026-12-02_14-53-24.jpg",
+	"images/photo_2026-12-02_14-53-43.jpg",
+	"images/photo_2026-12-02_14-53-53.jpg",
+	"images/photo_2026-12-02_14-54-06.jpg",
+	"images/photo_2026-12-02_14-55-06.jpg",
+	"images/photo_2026-12-02_14-55-12.jpg",
+	"images/photo_2026-12-02_14-55-43.jpg",
+	"images/photo_2026-12-02_14-55-50.jpg",
+	"images/photo_2026-12-02_14-56-19.jpg",
+	"images/photo_2026-12-02_14-56-27.jpg",
   ];
 
   const products = [
     {
       id: 'p1',
       brand: 'MY COSM',
-      category: 'Незмивний догляд',
-      hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
-      scalp: ['Нормальна', 'Чутлива'],
-      tag: 'bestseller',
+      category: 'Термозахист крем',
+      tag: 'Шампуні',
       badge: '',
       name: `MY cosm крем-термозахист для волосся 10 в 1`,
       shortDesc: `Ахір*ний темозахист.`,
@@ -1535,17 +1587,17 @@
       image: 'images/photo_2026-11-27_18-08-04.jpg',
       images: ['images/photo_2026-11-27_18-08-04.jpg'],
       variants: [
-        { volume: '150 мл', price: 890, oldPrice: 1050 },
-        { volume: '300 мл', price: 1490, oldPrice: null }
+        { volume: '30 мл', price: 320},
+        { volume: '50 мл', price: 380},
+		{ volume: '100 мл', price: 520},
       ]
     },
     {
       id: 'p2',
       brand: 'MAIS LABORATORY',
-      category: 'Шампуні',
-      hairType: ['Сухе', 'Пошкоджене'],
-      scalp: ['Нормальна', 'Чутлива'],
-      tag: 'bestseller',
+      category: 'Для фарбованого волосся',
+      hairType: ['Фарбоване'],
+      scalp: ['Фарбоване'],
       badge: '',
       name: `VITAEL Colored Hair Acidifyng Mask Маска для фарбованого волосся`,
       shortDesc: `Маска для фарбованого волосся .`,
@@ -1554,15 +1606,14 @@
       image: 'images/photo_2026-11-27_18-39-02.jpg',
       images: ['images/photo_2026-11-27_18-39-02.jpg'],
       variants: [
-        { volume: '500 мл', price: 890, oldPrice: 1050 }
+        { volume: '500 мл', price: 950},
+		{ volume: '250 мл', price: 700},
       ]
     },
     {
       id: 'p3',
       brand: 'VITAEL',
-      category: 'Маски',
-      hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
-      scalp: ['Нормальна'],
+      category: 'Для фарбованого волосся',
       tag: 'bestseller',
       badge: '',
       name: `eXtremo Total Protector Molecular Plex Shampoo`,
@@ -1575,13 +1626,13 @@
       image: 'images/photo_2026-11-27_18-40-10.jpg',
       images: ['images/photo_2026-11-27_18-40-10.jpg'],
       variants: [
-        { volume: '250 мл', price: 680, oldPrice: null }
+        { volume: '500 мл', price: 700, },
       ]
     },
     {
       id: 'p4',
       brand: 'PANTOGAR',
-      category: 'Додатковий догляд',
+      category: 'Шампунь для жирного типу шкіри',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1593,13 +1644,13 @@
       image: 'images/photo_2026-11-27_18-27-22.jpg',
       images: ['images/photo_2026-11-27_18-27-22.jpg'],
       variants: [
-        { volume: '60 капсул', price: 740, oldPrice: 850 }
+        { volume: '250 мл', price: 560 },
       ]
     },
     {
       id: 'p5',
       brand: 'SCALP PRO',
-      category: 'Трихологічний догляд',
+      category: 'Маски',
       hairType: ['Жирне'],
       scalp: ['Жирна'],
       tag: 'new',
@@ -1611,13 +1662,15 @@
       image: 'images/photo_2026-11-27_18-20-50.jpg',
       images: ['images/photo_2026-11-27_18-20-50.jpg'],
       variants: [
-        { volume: '250 мл', price: 740, oldPrice: 850 }
+        { volume: '250 мл', price: 960  },
+		{ volume: '500 мл', price: 1800 },
+		{ volume: '1000 мл', price: 2800 },
       ]
     },
     {
       id: 'p6',
       brand: 'SILK LAB',
-      category: 'Незмивний догляд',
+      category: 'Олійка для кінчиків',
       hairType: ['Сухе', 'Пошкоджене'],
       scalp: ['Нормальна'],
       tag: 'all',
@@ -1629,16 +1682,16 @@
       image: 'images/photo_2026-11-27_18-22-15.jpg',
       images: ['images/photo_2026-11-27_18-22-15.jpg'],
       variants: [
-        { volume: '50 мл', price: 820, oldPrice: 950 }
+        { volume: '50 мл', price: 1320, },
       ]
     },
     {
       id: 'p7',
       brand: 'PANTOGAR',
-      category: 'Додатковий догляд',
+      category: 'Олійка для кінчиків',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
-      tag: 'bestseller',
+      tag: 'Олійка для кінчіків',
       badge: '',
       name: `Amore Oil Legendary oils — живильно-ліпідний комплекс олій`,
       shortDesc: `Відновлююча олійка для волосся`,
@@ -1647,13 +1700,13 @@
       image: 'images/photo_2026-11-27_18-24-59.jpg',
       images: ['images/photo_2026-11-27_18-24-59.jpg'],
       variants: [
-        { volume: '50 мл', price: 740, oldPrice: 850 }
+        { volume: '50 мл', price: 1380, },
       ]
     },
     {
       id: 'p8',
       brand: 'PANTOGAR',
-      category: 'Додатковий догляд',
+      category: 'Олійка для кінчиків',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1665,13 +1718,14 @@
       image: 'images/photo_2026-11-27_18-26-11.jpg',
       images: ['images/photo_2026-11-27_18-26-11.jpg'],
       variants: [
-        { volume: '50 мл', price: 740, oldPrice: 850 }
+        { volume: '60 мл', price: 1400 },
+		{ volume: '12 мл', price: 550 },
       ]
     },
     {
       id: 'p9',
       brand: 'PANTOGAR',
-      category: 'Додатковий догляд',
+      category: ' Термозахист спрей',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1683,13 +1737,13 @@
       image: 'images/photo_2026-11-27_18-31-37.jpg',
       images: ['images/photo_2026-11-27_18-31-37.jpg'],
       variants: [
-        { volume: '200 мл', price: 740, oldPrice: 850 }
+        { volume: '200 мл', price: 990 },
       ]
     },
     {
       id: 'p10',
       brand: 'PANTOGAR',
-      category: 'Додатковий догляд',
+      category: 'Гребінець',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1701,13 +1755,13 @@
       image: 'images/photo_2026-11-27_18-33-54.jpg',
       images: ['images/photo_2026-11-27_18-33-54.jpg'],
       variants: [
-        { volume: 'Стандарт', price: 740, oldPrice: 850 }
+        { volume: 'Стандарт', price: 990},
       ]
     },
     {
       id: 'p11',
       brand: 'VIART',
-      category: 'Додатковий догляд',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1719,13 +1773,14 @@
       image: 'images/photo_2026-11-27_20-41-13.jpg',
       images: ['images/photo_2026-11-27_20-41-13.jpg'],
       variants: [
-        { volume: '250 мл', price: 500, oldPrice: 600 }
+        { volume: '250 мл', price: 600  },
+		{ volume: '1000 мл', price: 1200, },
       ]
     },
     {
       id: 'p12',
       brand: 'VIART',
-      category: 'Додатковий догляд',
+      category: 'Маски',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1737,13 +1792,14 @@
       image: 'images/photo_2026-11-27_20-42-13.jpg',
       images: ['images/photo_2026-11-27_20-42-13.jpg'],
       variants: [
-        { volume: '250 мл', price: 520, oldPrice: 620 }
+        { volume: '250 мл', price: 600},
+		{ volume: '1000 мл', price: 1400},
       ]
     },
     {
       id: 'p13',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Маски',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1755,13 +1811,14 @@
       image: 'images/photo_2026-11-27_20-43-04.jpg',
       images: ['images/photo_2026-11-27_20-43-04.jpg'],
       variants: [
-        { volume: '250 мл', price: 540, oldPrice: 640 }
+        { volume: '250 мл', price:600 },
+		 { volume: '1000', price:1200 },
       ]
     },
     {
       id: 'p14',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1773,13 +1830,14 @@
       image: 'images/photo_2026-11-27_20-45-24.jpg',
       images: ['images/photo_2026-11-27_20-45-24.jpg'],
       variants: [
-        { volume: '1000 мл', price: 560, oldPrice: 660 }
+        { volume: '250 мл', price: 600 },
+		{ volume: '1000 мл', price: 1200 },
       ]
     },
     {
       id: 'p15',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Маски',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1791,13 +1849,13 @@
       image: 'images/photo_2026-11-27_20-46-27.jpg',
       images: ['images/photo_2026-11-27_20-46-27.jpg'],
       variants: [
-        { volume: '250 мл', price: 580, oldPrice: 680 }
+        { volume: '250 мл', price: 600 },
       ]
     },
     {
       id: 'p16',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1809,13 +1867,13 @@
       image: 'images/photo_2026-11-27_20-47-11.jpg',
       images: ['images/photo_2026-11-27_20-47-11.jpg'],
       variants: [
-        { volume: '250 мл', price: 600, oldPrice: 700 }
+        { volume: '250 мл', price: 600  },
       ]
     },
     {
       id: 'p17',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Шампунь для жирного типу шкіри',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1827,13 +1885,13 @@
       image: 'images/photo_2026-11-27_20-47-12.jpg',
       images: ['images/photo_2026-11-27_20-47-12.jpg'],
       variants: [
-        { volume: '250 мл', price: 620, oldPrice: 720 }
+        { volume: '250 мл', price: 600 },
       ]
     },
     {
       id: 'p18',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Кондиціонери',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1845,13 +1903,13 @@
       image: 'images/photo_2026-11-27_20-48-42.jpg',
       images: ['images/photo_2026-11-27_20-48-42.jpg'],
       variants: [
-        { volume: '250 мл', price: 640, oldPrice: 740 }
+        { volume: '250 мл', price: 600, }
       ]
     },
     {
       id: 'p19',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Термозахист крем',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1863,13 +1921,13 @@
       image: 'images/photo_2026-11-27_20-51-15.jpg',
       images: ['images/photo_2026-11-27_20-51-15.jpg'],
       variants: [
-        { volume: '100 мл', price: 660, oldPrice: 760 }
+        { volume: '250 мл', price: 800 },
       ]
     },
     {
       id: 'p20',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Кондинсіонери',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1881,13 +1939,13 @@
       image: 'images/photo_2026-11-27_20-52-44.jpg',
       images: ['images/photo_2026-11-27_20-52-44.jpg'],
       variants: [
-        { volume: '250 мл', price: 680, oldPrice: 780 }
+        { volume: '250 мл', price: 600 },
       ]
     },
     {
       id: 'p21',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1899,13 +1957,13 @@
       image: 'images/photo_2026-11-27_21-10-44.jpg',
       images: ['images/photo_2026-11-27_21-10-44.jpg'],
       variants: [
-        { volume: '250 мл', price: 540, oldPrice: 640 }
+        { volume: '250 мл', price: 600 },
       ]
     },
     {
       id: 'p22',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Шампунь для жирного типу шкіри',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1917,21 +1975,37 @@
       image: 'images/photo_2026-11-27_21-11-37.jpg',
       images: ['images/photo_2026-11-27_21-11-37.jpg'],
       variants: [
-        { volume: '1000 мл', price: 560, oldPrice: 660 }
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
       id: 'p23',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: `VITAEL DAMAGED HAIR RESTORING MASK Маска відновлююча для пошкодженого волосся`,
+      name: `VITAEL DAMAGED HAIR RESTORING SHAMPOO Шампунь відновлюючий для пошкодженного волосся`,
       shortDesc: `Відновлююча маска для пошкодженого волосся.`,
-      fullDesc: `Італійська професійна косметика для волосся Vitael від Vitalfarco — поєднує високу якість професійних засобів і доступну вартість. Засіб розроблений спеціально для догляду за сухим, ламким і пошкодженим волоссям. Допомагає дбайливо очистити волосся, підтримати його відновлення, повернути м'якість, гладкість та доглянутий вигляд.`,
-      usage: `Підходить для сухого, ламкого та пошкодженого волосся. Нанесіть після миття на кілька хвилин та змийте водою.`,
+      fullDesc: ` 
+SHAMPOO Шампунь, що відновлює для
+пошкодженого волосся
+Шампунь з відновлюючим ефектом призначений для швидкої реконструкції сухого, схильного до ламкості волосся. Завдяки активному амінокислотному комплексу засіб зміцнює волосяні структури та насичує корисними елементами.
+Головні переваги шампуню:
+﻿﻿Мʼяко очищує від забруднень та полегшує процес
+укладання.
+﻿﻿Проникаючи у структуру волосся, зміцнює та реконструює пошкоджені ділянки.
+﻿﻿Обволікає волосся невидимою плівкою, яка захищає від негативних факторів зовнішнього
+середовища.
+﻿﻿Після використання волосся набуває сили, мʼякості і пружності, стає блискучим і значно
+менш сухим.
+﻿﻿Завдяки пригладжуванню лусочок волосся стає менш пухнастим і більш слухняним.`,
+      usage: `Шампунь для нормального та сухого типу шкіри голови.
+
+Підходить для тих, хто миє волосся раз на 3 дні або рідше.
+
+Має дуже приємну консистенцію — не рідку й не надто густу. Чудово піниться, легко розподіляється по волоссю та економно використовується, тому вистачає надовго. 💙`,
       image: 'images/photo_2026-11-27_22-00-45.jpg',
       images: ['images/photo_2026-11-27_22-00-45.jpg'],
       variants: [
@@ -1941,7 +2015,7 @@
     {
       id: 'p24',
       brand: 'KISA CARE',
-      category: 'Шампунь',
+      category: 'Термозахист крем',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1953,13 +2027,13 @@
       image: 'images/photo_2026-11-27_21-55-09.jpg',
       images: ['images/photo_2026-11-27_21-55-09.jpg'],
       variants: [
-        { volume: '300 мл', price: 600, oldPrice: 700 }
+        { volume: '150 мл', price: 600 },
       ]
     },
     {
       id: 'p25',
       brand: 'KISA CARE',
-      category: 'Додатковий догляд',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1971,7 +2045,8 @@
       image: 'images/photo_2026-11-27_21-57-33.jpg',
       images: ['images/photo_2026-11-27_21-57-33.jpg'],
       variants: [
-        { volume: '250 мл', price: 640, oldPrice: 740 }
+        { volume: '300 мл', price: 700 },
+		{ volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -2762,98 +2837,47 @@
   let isReviewsViewActive = false;
   let isPriceViewActive = false;
 
-  const REVIEWS_STORAGE_KEY = 'kisa_chat_screenshots_v1';
-
-  function loadReviews() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || 'null');
-      if (Array.isArray(saved)) return saved;
-    } catch (e) {}
-    return [];
+  function getReviewImages() {
+    return REVIEW_IMAGES.map(s => s.trim()).filter(Boolean);
   }
 
-  function saveReviews(list) {
-    try {
-      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list));
-    } catch (e) {
-      alert('Скрін занадто великий для збереження в браузері. Зменшіть розмір файлу.');
-    }
-  }
-
-  function deleteReview(reviewId, event) {
-    if (event) event.stopPropagation();
-    const updated = loadReviews().filter(r => r.id !== reviewId);
-    saveReviews(updated);
-    renderReviews();
-  }
-
-  function openReviewModal(reviewId) {
-    const list = loadReviews();
-    const item = list.find(r => r.id === reviewId);
-    if (!item || !item.photo) return;
-
+  function openReviewModal(index) {
+    const src = getReviewImages()[index];
+    if (!src) return;
     document.getElementById('productModalContent').innerHTML = `
       <button class="modal-close" onclick="closeProductModal()">&times;</button>
-      <img src="${item.photo}" alt="Скрін переписки" class="modal-review-img">
+      <img src="${src}" alt="Відгук" class="modal-review-img">
     `;
     document.getElementById('productModal').classList.add('open');
   }
 
   function renderReviews() {
     const container = document.getElementById('reviewsList');
-    const pill = document.getElementById('reviewsCountPill');
     if (!container) return;
-
-    const list = loadReviews();
-    if (pill) pill.textContent = `${list.length} скрінів`;
+    const list = getReviewImages();
 
     if (!list.length) {
-      container.innerHTML = `<p style="grid-column:1/-1; color:#7792B2;">Натисніть «Завантажити скрін переписки», щоб додати перше фото.</p>`;
+      container.innerHTML = `<p style="grid-column:1/-1; color:#7792B2;">Відгуків поки немає.</p>`;
       return;
     }
 
-    container.innerHTML = list.map(item => `
-      <div class="review-card" onclick="openReviewModal('${item.id}')">
-        <button type="button" class="review-delete-btn" title="Видалити скрін" aria-label="Видалити скрін" onclick="deleteReview('${item.id}', event)">✕</button>
+    container.innerHTML = list.map((src, i) => `
+      <div class="review-card" onclick="openReviewModal(${i})">
         <div class="review-photo-box">
-          <img src="${item.photo}" alt="Скрін переписки" class="review-card-img">
+          <img src="${src}" alt="Відгук" class="review-card-img">
         </div>
       </div>
     `).join('');
   }
 
-  function handleReviewPhotoFiles(event) {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-
-    const list = loadReviews();
-    let processed = 0;
-
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          list.unshift({
-            id: `shot-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            photo: reader.result
-          });
-        }
-        processed += 1;
-        if (processed === files.length) {
-          saveReviews(list);
-          renderReviews();
-          event.target.value = '';
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function syncPriceImages() {
-    const img1 = document.getElementById('priceSheetImg1');
-    const img2 = document.getElementById('priceSheetImg2');
-    if (img1 && PRICE_SHEET_IMAGES[0]) img1.src = PRICE_SHEET_IMAGES[0];
-    if (img2 && PRICE_SHEET_IMAGES[1]) img2.src = PRICE_SHEET_IMAGES[1];
+    function syncPriceImages() {
+    const grid = document.getElementById('priceGrid');
+    if (!grid) return;
+    grid.innerHTML = PRICE_SHEET_IMAGES
+      .map(s => s.trim())
+      .filter(Boolean)
+      .map((src, i) => `<img src="${src}" alt="Прайс-лист Kisa — сторінка ${i + 1}" class="price-sheet-img">`)
+      .join('');
   }
 
   function syncCatalogSidebarState() {
