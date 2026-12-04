@@ -454,44 +454,7 @@
     margin-bottom: 18px;
   }
   .quick-chips {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .quick-chip {
-    background: linear-gradient(180deg, #F9FCFF 0%, #EEF4FC 100%);
-    color: #1E3A5F;
-    border: 1px solid #D2E0EF;
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.18s ease;
-    box-shadow: 0 3px 10px rgba(30, 58, 95, 0.04);
-  }
-  .quick-chip svg {
-    width: 16px;
-    height: 16px;
-    stroke: #4D6F96;
-    flex-shrink: 0;
-  }
-  .quick-chip:hover {
-    background: linear-gradient(180deg, #F2F7FD 0%, #E2ECF8 100%);
-    border-color: #B4CBE4;
-    transform: translateY(-1px);
-  }
-  .quick-chip.active {
-    background: #8CA8CF;
-    color: #FFFFFF;
-    border-color: #8CA8CF;
-    box-shadow: 0 4px 12px rgba(122, 152, 190, 0.25);
-  }
-  .quick-chip.active svg {
-    stroke: #FFFFFF;
+    display: none;
   }
 
   .results-row-bar {
@@ -508,7 +471,6 @@
   }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  body.catalog-mode .grid { grid-template-columns: repeat(4, 1fr); }
   body.catalog-mode .grid { grid-template-columns: repeat(4, 1fr); }
   body.show-catalog-sidebar .grid { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 1120px) {
@@ -550,10 +512,10 @@
     body.show-catalog-sidebar .mobile-filter-toggle { display: flex; }
     body.show-catalog-sidebar .sidebar { display: none; width: 100%; flex: none; }
     body.show-catalog-sidebar .sidebar.open { display: block; }
-   .grid, body.catalog-mode .grid, body.show-catalog-sidebar .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid, body.catalog-mode .grid, body.show-catalog-sidebar .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   }
 
- @media (max-width: 440px) {
+  @media (max-width: 440px) {
     .grid, body.catalog-mode .grid, body.show-catalog-sidebar .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   }
 
@@ -774,7 +736,7 @@
     }
   }
 
-  /* Вкладка Відгуки — завантаження скрінів, сітка та видалення */
+  /* Вкладка Відгуки */
   .reviews-section {
     display: none;
     padding: 16px 0 60px;
@@ -791,44 +753,6 @@
     gap: 12px;
     margin: 12px 0 20px;
   }
-  .upload-shot-bar {
-    background: linear-gradient(180deg, #F9FCFF 0%, #EEF4FC 100%);
-    border: 1px solid #D5E4F3;
-    border-radius: 20px;
-    padding: 14px 18px;
-    margin-bottom: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    box-shadow: 0 6px 18px rgba(30, 58, 95, 0.04);
-  }
-  .upload-shot-label {
-    font-size: 14px;
-    font-weight: 700;
-    color: #FFFFFF;
-    cursor: pointer;
-    background: #8CA8CF;
-    padding: 10px 18px;
-    border-radius: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.18s ease, transform 0.15s ease;
-    box-shadow: 0 4px 12px rgba(122, 152, 190, 0.22);
-  }
-  .upload-shot-label:hover { background: #7B9AC5; transform: translateY(-1px); }
-  .upload-shot-input { display: none; }
-  .reviews-count-pill {
-    font-size: 13px;
-    font-weight: 700;
-    color: #46658A;
-    background: #E6EFF9;
-    border: 1px solid #D3E1F0;
-    padding: 6px 14px;
-    border-radius: 999px;
-  }
 
   .reviews-list {
     display: grid;
@@ -840,8 +764,6 @@
   }
   @media (max-width: 768px) {
     .reviews-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .upload-shot-bar { padding: 12px 14px; border-radius: 16px; }
-    .upload-shot-label { width: 100%; justify-content: center; }
   }
   @media (max-width: 440px) {
     .reviews-list { grid-template-columns: 1fr; }
@@ -863,32 +785,6 @@
     transform: translateY(-3px);
     box-shadow: 0 12px 26px rgba(30, 58, 95, 0.08);
     border-color: #B7CEE6;
-  }
-  .review-delete-btn {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
-    border: 1px solid #D3E1F0;
-    background: rgba(248, 251, 255, 0.94);
-    color: #1E3A5F;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 3;
-    box-shadow: 0 3px 10px rgba(30, 58, 95, 0.12);
-    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
-  }
-  .review-delete-btn:hover {
-    background: #FEE2E2;
-    border-color: #FCA5A5;
-    color: #B91C1C;
-    transform: scale(1.05);
   }
   .review-photo-box {
     width: 100%;
@@ -1216,7 +1112,7 @@
   </div>
 
   <button class="mobile-filter-toggle" id="mobileFilterBtn" onclick="toggleMobileFilters()">
-    <span>Каталоги, бренди та фільтри</span>
+    <span>Каталоги та фільтри</span>
     <span id="mobileFilterArrow">▾</span>
   </button>
 
@@ -1226,18 +1122,13 @@
         <h3>Акції та пропозиції</h3>
         <label>
           <span class="label-left">
-            <input type="checkbox" id="saleOnlyFilter" onchange="syncQuickChips(); renderProducts();"> Зі знижкою
+            <input type="checkbox" id="saleOnlyFilter" onchange="renderProducts();"> Зі знижкою
           </span>
           <span class="promo-tag">%</span>
         </label>
       </div>
 
       <div class="filter-group">
-        <h3>Улюблені бренди</h3>
-        <div id="brandFilters"></div>
-      </div>
-
-           <div class="filter-group">
         <h3>Каталог засобів</h3>
 
         <div class="acc-item">
@@ -1268,17 +1159,14 @@
           <div class="acc-sublist" id="sub-masks">
             <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Пошкоджене')">Відновлення пошкодженого</button>
             <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Сухе')">Інтенсивне зволоження</button>
-
           </div>
         </div>
+
         <div class="acc-item">
           <div class="acc-row">
             <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист спрей')">Термозахист спрей</button>
-            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-spray', this)">+</button>
           </div>
-          <div class="acc-sublist" id="sub-spray">
-          </div>
-         </div>
+        </div>
         <div class="acc-item">
           <div class="acc-row">
             <button type="button" class="acc-cat-btn" onclick="filterByCategory('Олійка для кінчиків')">Олійка для кінчиків</button>
@@ -1310,7 +1198,6 @@
           </div>
         </div>
       </div>
-	  
 
       <div class="filter-group">
         <h3>Тип волосся</h3>
@@ -1332,45 +1219,6 @@
 
     <main class="content">
       <div class="quick-bar" id="quickFilterBar">
-        <div class="quick-chips" id="quickChips">
-          <button type="button" class="quick-chip" data-quick="hydration" onclick="applyQuickFilter('hydration')">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
-            <span>Зволоження</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="recovery" onclick="applyQuickFilter('recovery')">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
-            <span>Відновлення</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="sale" onclick="applyQuickFilter('sale')">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
-            <span>Акції</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="cat-Трихологічний догляд" onclick="applyQuickCategoryChip('Трихологічний догляд', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>
-            <span>Трихологічний догляд</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="cat-Додатковий догляд" onclick="applyQuickCategoryChip('Додатковий догляд', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon></svg>
-            <span>Додатковий догляд</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="cat-Кондиціонери" onclick="applyQuickCategoryChip('Кондиціонери', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"></rect><path d="M10 7V4h4v3"></path></svg>
-            <span>Кондиціонери</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="cat-Маски" onclick="applyQuickCategoryChip('Маски', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-1.5 8h-11L5 12z"></path><path d="M8 12a4 4 0 0 1 8 0"></path></svg>
-            <span>Маски</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="cat-Незмивний догляд" onclick="applyQuickCategoryChip('Незмивний догляд', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m9 12 2 2 4-4"></path></svg>
-            <span>Незмивний догляд</span>
-          </button>
-          <button type="button" class="quick-chip" data-quick="cat-Шампуні" onclick="applyQuickCategoryChip('Шампуні', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path></svg>
-            <span>Шампуні</span>
-          </button>
-        </div>
-
         <div class="results-row-bar">
           <div class="results-bar" id="resultsCount"></div>
         </div>
@@ -1511,45 +1359,44 @@
   const TELEGRAM_USERNAME = "Andreygpf12";
   const PRICE_SHEET_IMAGES = [
     "images/photo_2026-12-02_14-40-22.jpg",
-	"images/photo_2026-12-02_14-40-08.jpg",
+    "images/photo_2026-12-02_14-40-08.jpg",
     "images/photo_2026-12-02_13-59-07.jpg",
   ];
 
-  // ВІДГУКИ: додавай шляхи до скрінів сюди, кожен з нової стрічки через кому
   const REVIEW_IMAGES = [
     "images/photo_2026-12-02_14-41-56.jpg",
-	"images/photo_2026-12-02_14-42-57.jpg",
-	"images/photo_2026-12-02_14-43-04.jpg",
-	"images/photo_2026-12-02_14-07-50.jpg",
-	"images/photo_2026-12-02_14-07-51.jpg",
-	"images/photo_2026-12-02_14-07-51 (2).jpg",
-	"images/photo_2026-12-02_14-47-19.jpg",
-	"images/photo_2026-12-02_14-47-29.jpg",
-	"images/photo_2026-12-02_14-47-45.jpg",
-	"images/photo_2026-12-02_14-47-55.jpg",
-	"images/photo_2026-12-02_14-48-05.jpg",
-	"images/photo_2026-12-02_14-48-16.jpg",
-	"images/photo_2026-12-02_14-48-48.jpg",
-	"images/photo_2026-12-02_14-48-58.jpg",
-	"images/photo_2026-12-02_14-49-48.jpg",
-	"images/photo_2026-12-02_14-50-15.jpg",
-	"images/photo_2026-12-02_14-50-32.jpg",
-	"images/photo_2026-12-02_14-51-56.jpg",
-	"images/photo_2026-12-02_14-52-03.jpg",
-	"images/photo_2026-12-02_14-52-09.jpg",
-	"images/photo_2026-12-02_14-52-16.jpg",
-	"images/photo_2026-12-02_14-52-30.jpg",
-	"images/photo_2026-12-02_14-53-16.jpg",
-	"images/photo_2026-12-02_14-53-24.jpg",
-	"images/photo_2026-12-02_14-53-43.jpg",
-	"images/photo_2026-12-02_14-53-53.jpg",
-	"images/photo_2026-12-02_14-54-06.jpg",
-	"images/photo_2026-12-02_14-55-06.jpg",
-	"images/photo_2026-12-02_14-55-12.jpg",
-	"images/photo_2026-12-02_14-55-43.jpg",
-	"images/photo_2026-12-02_14-55-50.jpg",
-	"images/photo_2026-12-02_14-56-19.jpg",
-	"images/photo_2026-12-02_14-56-27.jpg",
+    "images/photo_2026-12-02_14-42-57.jpg",
+    "images/photo_2026-12-02_14-43-04.jpg",
+    "images/photo_2026-12-02_14-07-50.jpg",
+    "images/photo_2026-12-02_14-07-51.jpg",
+    "images/photo_2026-12-02_14-07-51 (2).jpg",
+    "images/photo_2026-12-02_14-47-19.jpg",
+    "images/photo_2026-12-02_14-47-29.jpg",
+    "images/photo_2026-12-02_14-47-45.jpg",
+    "images/photo_2026-12-02_14-47-55.jpg",
+    "images/photo_2026-12-02_14-48-05.jpg",
+    "images/photo_2026-12-02_14-48-16.jpg",
+    "images/photo_2026-12-02_14-48-48.jpg",
+    "images/photo_2026-12-02_14-48-58.jpg",
+    "images/photo_2026-12-02_14-49-48.jpg",
+    "images/photo_2026-12-02_14-50-15.jpg",
+    "images/photo_2026-12-02_14-50-32.jpg",
+    "images/photo_2026-12-02_14-51-56.jpg",
+    "images/photo_2026-12-02_14-52-03.jpg",
+    "images/photo_2026-12-02_14-52-09.jpg",
+    "images/photo_2026-12-02_14-52-16.jpg",
+    "images/photo_2026-12-02_14-52-30.jpg",
+    "images/photo_2026-12-02_14-53-16.jpg",
+    "images/photo_2026-12-02_14-53-24.jpg",
+    "images/photo_2026-12-02_14-53-43.jpg",
+    "images/photo_2026-12-02_14-53-53.jpg",
+    "images/photo_2026-12-02_14-54-06.jpg",
+    "images/photo_2026-12-02_14-55-06.jpg",
+    "images/photo_2026-12-02_14-55-12.jpg",
+    "images/photo_2026-12-02_14-55-43.jpg",
+    "images/photo_2026-12-02_14-55-50.jpg",
+    "images/photo_2026-12-02_14-56-19.jpg",
+    "images/photo_2026-12-02_14-56-27.jpg",
   ];
 
   const products = [
@@ -1568,13 +1415,13 @@
       variants: [
         { volume: '30 мл', price: 320},
         { volume: '50 мл', price: 380},
-		{ volume: '100 мл', price: 520},
+        { volume: '100 мл', price: 520},
       ]
     },
     {
       id: 'p2',
       brand: 'MAIS LABORATORY',
-      category: 'Для фарбованого волосся',
+      category: 'Маски',
       hairType: ['Фарбоване'],
       scalp: ['Фарбоване'],
       badge: '',
@@ -1586,7 +1433,7 @@
       images: ['images/photo_2026-11-27_18-39-02.jpg'],
       variants: [
         { volume: '500 мл', price: 950},
-		{ volume: '250 мл', price: 700},
+        { volume: '250 мл', price: 700},
       ]
     },
     {
@@ -1601,12 +1448,11 @@
 Для дівчат, які регулярно фарбують або освітлюють волосся, мають пошкоджене, ослаблене волосся, а також волосся, яке піддавалося хімічним процедурам.
 Особливо підійде тим, хто миє голову нечасто — раз на 3 дні або навіть раз на тиждень.
 Не рекомендую для жирного типу шкіри голови, який потребує частого миття та глибшого очищення.`,
-      usage: `Цей шампунь також можна використовувати дівчатам, які миють голову щодня, але в такому випадку рекомендую чергувати його із шампунем для жирного типу шкіри голови. Наприклад: одне миття — цим 
-	  нем, наступне — шампунем для жирної шкіри голови.`,
+      usage: `Цей шампунь також можна використовувати дівчатам, які миють голову щодня, але в такому випадку рекомендую чергувати його із шампунем для жирного типу шкіри голови. Наприклад: одне миття — цим шампунем, наступне — шампунем для жирної шкіри голови.`,
       image: 'images/photo_2026-11-27_18-40-10.jpg',
       images: ['images/photo_2026-11-27_18-40-10.jpg'],
       variants: [
-        { volume: '500 мл', price: 700, },
+        { volume: '500 мл', price: 700 },
       ]
     },
     {
@@ -1630,10 +1476,10 @@
     {
       id: 'p5',
       brand: 'SCALP PRO',
-      category: ' Маски ',
+      category: 'Маски',
       hairType: ['Жирне'],
       scalp: ['Жирна'],
-      tag: 'new',
+      tag: '  ',
       badge: '',
       name: `Hair mask SILICONE-LIPID step 3 Силіконово-ліпідна маска для волосся`,
       shortDesc: `Силіконово-ліпідна маска для волосся.`,
@@ -1642,9 +1488,9 @@
       image: 'images/photo_2026-11-27_18-20-50.jpg',
       images: ['images/photo_2026-11-27_18-20-50.jpg'],
       variants: [
-        { volume: '250 мл', price: 960  },
-		{ volume: '500 мл', price: 1800 },
-		{ volume: '1000 мл', price: 2800 },
+        { volume: '250 мл', price: 960 },
+        { volume: '500 мл', price: 1800 },
+        { volume: '1000 мл', price: 2800 },
       ]
     },
     {
@@ -1662,7 +1508,7 @@
       image: 'images/photo_2026-11-27_18-22-15.jpg',
       images: ['images/photo_2026-11-27_18-22-15.jpg'],
       variants: [
-        { volume: '50 мл', price: 1320, },
+        { volume: '50 мл', price: 1320 },
       ]
     },
     {
@@ -1680,7 +1526,7 @@
       image: 'images/photo_2026-11-27_18-24-59.jpg',
       images: ['images/photo_2026-11-27_18-24-59.jpg'],
       variants: [
-        { volume: '50 мл', price: 1380, },
+        { volume: '50 мл', price: 1380 },
       ]
     },
     {
@@ -1699,7 +1545,7 @@
       images: ['images/photo_2026-11-27_18-26-11.jpg'],
       variants: [
         { volume: '60 мл', price: 1400 },
-		{ volume: '12 мл', price: 550 },
+        { volume: '12 мл', price: 550 },
       ]
     },
     {
@@ -1753,8 +1599,8 @@
       image: 'images/photo_2026-11-27_20-41-13.jpg',
       images: ['images/photo_2026-11-27_20-41-13.jpg'],
       variants: [
-        { volume: '250 мл', price: 600  },
-		{ volume: '1000 мл', price: 1200, },
+        { volume: '250 мл', price: 600 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -1773,7 +1619,7 @@
       images: ['images/photo_2026-11-27_20-42-13.jpg'],
       variants: [
         { volume: '250 мл', price: 600},
-		{ volume: '1000 мл', price: 1400},
+        { volume: '1000 мл', price: 1400},
       ]
     },
     {
@@ -1791,8 +1637,8 @@
       image: 'images/photo_2026-11-27_20-43-04.jpg',
       images: ['images/photo_2026-11-27_20-43-04.jpg'],
       variants: [
-        { volume: '250 мл', price:600 },
-		 { volume: '1000', price:1200 },
+        { volume: '250 мл', price: 600 },
+        { volume: '1000', price: 1200 },
       ]
     },
     {
@@ -1811,7 +1657,7 @@
       images: ['images/photo_2026-11-27_20-45-24.jpg'],
       variants: [
         { volume: '250 мл', price: 600 },
-		{ volume: '1000 мл', price: 1200 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -1847,7 +1693,7 @@
       image: 'images/photo_2026-11-27_20-47-11.jpg',
       images: ['images/photo_2026-11-27_20-47-11.jpg'],
       variants: [
-        { volume: '250 мл', price: 600  },
+        { volume: '250 мл', price: 600 },
       ]
     },
     {
@@ -1883,7 +1729,7 @@
       image: 'images/photo_2026-11-27_20-48-42.jpg',
       images: ['images/photo_2026-11-27_20-48-42.jpg'],
       variants: [
-        { volume: '250 мл', price: 600, }
+        { volume: '250 мл', price: 600 }
       ]
     },
     {
@@ -1968,29 +1814,13 @@
       badge: '',
       name: `VITAEL DAMAGED HAIR RESTORING SHAMPOO Шампунь відновлюючий для пошкодженного волосся`,
       shortDesc: `Відновлююча маска для пошкодженого волосся.`,
-      fullDesc: ` 
-SHAMPOO Шампунь, що відновлює для
-пошкодженого волосся
-Шампунь з відновлюючим ефектом призначений для швидкої реконструкції сухого, схильного до ламкості волосся. Завдяки активному амінокислотному комплексу засіб зміцнює волосяні структури та насичує корисними елементами.
-Головні переваги шампуню:
-﻿﻿Мʼяко очищує від забруднень та полегшує процес
-укладання.
-﻿﻿Проникаючи у структуру волосся, зміцнює та реконструює пошкоджені ділянки.
-﻿﻿Обволікає волосся невидимою плівкою, яка захищає від негативних факторів зовнішнього
-середовища.
-﻿﻿Після використання волосся набуває сили, мʼякості і пружності, стає блискучим і значно
-менш сухим.
-﻿﻿Завдяки пригладжуванню лусочок волосся стає менш пухнастим і більш слухняним.`,
-      usage: `Шампунь для нормального та сухого типу шкіри голови.
-
-Підходить для тих, хто миє волосся раз на 3 дні або рідше.
-
-Має дуже приємну консистенцію — не рідку й не надто густу. Чудово піниться, легко розподіляється по волоссю та економно використовується, тому вистачає надовго. 💙`,
+      fullDesc: `SHAMPOO Шампунь, що відновлює для пошкодженого волосся. Шампунь з відновлюючим ефектом призначений для швидкої реконструкції сухого, схильного до ламкості волосся. Завдяки активному амінокислотному комплексу засіб зміцнює волосяні структури та насичує корисними елементами.`,
+      usage: `Шампунь для нормального та сухого типу шкіри голови. Підходить для тих, хто миє волосся раз на 3 дні або рідше. Має дуже приємну консистенцію — не рідку й не надто густу. Чудово піниться, легко розподіляється по волоссю та економно використовується, тому вистачає надовго. 💙`,
       image: 'images/photo_2026-11-27_22-00-45.jpg',
       images: ['images/photo_2026-11-27_22-00-45.jpg'],
       variants: [
         { volume: '250 мл', price: 700 },
-		{ volume: '1000 мл',price: 1200 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -2027,7 +1857,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-27_21-57-33.jpg'],
       variants: [
         { volume: '300 мл', price: 700 },
-		{ volume: '1000 мл', price: 1200 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -2064,7 +1894,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-27_22-02-47.jpg'],
       variants: [
         { volume: '250 мл', price: 700 },
-		{ volume: '1000 мл', price: 1200 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -2101,7 +1931,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_02-09-48.jpg'],
       variants: [
         { volume: '300 мл', price: 480},
-		{ volume: '1000 мл', price: 1200},
+        { volume: '1000 мл', price: 1200},
       ]
     },
     {
@@ -2120,7 +1950,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_02-11-51.jpg'],
       variants: [
         { volume: '250 мл', price: 360 },
-		{ volume: '1000 мл', price: 1200 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -2157,8 +1987,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_02-14-03.jpg'],
       variants: [
         { volume: '250 мл', price: 360 },
-		{ volume: '1000 мл', price: 1200 },
-		
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -2303,7 +2132,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_12-17-08.jpg'],
       variants: [
         { volume: '250 мл', price: 780 },
-		{ volume: '1000 мл', price: 1500 },
+        { volume: '1000 мл', price: 1500 },
       ]
     },
     {
@@ -2322,7 +2151,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_12-19-53.jpg'],
       variants: [
         { volume: '250 мл', price: 780 },
-		{ volume: '1000 мл', price: 1445 },
+        { volume: '1000 мл', price: 1445 },
       ]
     },
     {
@@ -2359,8 +2188,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_12-31-34.jpg'],
       variants: [
         { volume: '250 мл', price: 790 },
-		{ volume: '1000 мл', price: 1700 },
-		
+        { volume: '1000 мл', price: 1700 },
       ]
     },
     {
@@ -2415,7 +2243,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_12-49-23.jpg'],
       variants: [
         { volume: '245 мл', price: 988 },
-		{ volume: '500 мл', price: 1500 },
+        { volume: '500 мл', price: 1500 },
       ]
     },
     {
@@ -2439,7 +2267,7 @@ SHAMPOO Шампунь, що відновлює для
     {
       id: 'p48',
       brand: 'KISA CARE',
-      category: 'Оліка для кінчиків',
+      category: 'Олійка для кінчиків',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2470,13 +2298,13 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_13-16-09.jpg'],
       variants: [
         { volume: '250 мл', price: 700 },
-		{ volume: '1000 мл', price: 1600 },
+        { volume: '1000 мл', price: 1600 },
       ]
     },
     {
       id: 'p50',
       brand: 'KISA CARE',
-      category: 'Маски',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2489,7 +2317,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_13-25-16.jpg'],
       variants: [
         { volume: '250 мл', price: 700 },
-		 { volume: '1000 мл', price: 1300 },
+        { volume: '1000 мл', price: 1300 },
       ]
     },
     {
@@ -2562,7 +2390,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_13-35-41.jpg'],
       variants: [
         { volume: '250 мл', price: 700 },
-		{ volume: '1000 мл', price: 1450 },
+        { volume: '1000 мл', price: 1450 },
       ]
     },
     {
@@ -2586,7 +2414,7 @@ SHAMPOO Шампунь, що відновлює для
     {
       id: 'p56',
       brand: 'KISA CARE',
-      category:'Термозахист крем',
+      category: 'Термозахист крем',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2653,7 +2481,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_14-18-44.jpg'],
       variants: [
         { volume: '300 мл', price: 740 },
-		{ volume: '800 мл', price: 1660 },
+        { volume: '800 мл', price: 1660 },
       ]
     },
     {
@@ -2672,8 +2500,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_14-19-18.jpg'],
       variants: [
         { volume: '300 мл', price: 740 },
-		{ volume: '800 мл', price: 1660 },
-		
+        { volume: '800 мл', price: 1660 },
       ]
     },
     {
@@ -2692,7 +2519,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_14-20-10.jpg'],
       variants: [
         { volume: '300 мл', price: 940 },
-		{ volume: '800 мл', price: 1740 },
+        { volume: '800 мл', price: 1740 },
       ]
     },
     {
@@ -2711,7 +2538,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_14-20-47.jpg'],
       variants: [
         { volume: '300 мл', price: 740 },
-		{ volume: '800 мл', price: 1680 },
+        { volume: '800 мл', price: 1680 },
       ]
     },
     {
@@ -2730,7 +2557,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_14-21-23.jpg'],
       variants: [
         { volume: '300 мл', price: 900 },
-		{ volume: '800 мл', price: 1660 },
+        { volume: '800 мл', price: 1660 },
       ]
     },
     {
@@ -2785,7 +2612,7 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_14-23-49.jpg'],
       variants: [
         { volume: '60 мл', price: 580 },
-		{ volume: '250 мл', price: 1400 },
+        { volume: '250 мл', price: 1400 },
       ]
     },
     {
@@ -2804,8 +2631,8 @@ SHAMPOO Шампунь, що відновлює для
       images: ['images/photo_2026-11-28_15-30-31.jpg'],
       variants: [
         { volume: '250 мл', price: 960 },
-		{ volume: '500 мл', price: 1800 },
-		{ volume: '1000 мл', price: 2800 },
+        { volume: '500 мл', price: 1800 },
+        { volume: '1000 мл', price: 2800 },
       ]
     },
     {
@@ -2820,15 +2647,15 @@ SHAMPOO Шампунь, що відновлює для
       shortDesc: `Зволожуюча маска для м'якості та блиску волосся.`,
       fullDesc: `Інтенсивно зволожує волосся по довжині, допомагає зменшити сухість та пухнастість.`,
       usage: `Маска максимально зволожує волосся, злегка обтяжує, але без ефекту перевантаження. Має дуже приємний, насичений, красивий аромат.`,
-      image: 'images/photo_2026-12-03_00-05-31.jpg',
-      images: ['images/photo_2026-12-03_00-05-31.jpg'],
+      image: 'images/photo_2026-12-04_21-54-43.jpg',
+      images: ['images/photo_2026-12-04_21-54-43.jpg'],
       variants: [
         { volume: '250 мл', price: 550 },
-		{ volume: '500 мл', price: 880 },
-		{ volume: '1000 мл', price: 1420 },
+        { volume: '500 мл', price: 880 },
+        { volume: '1000 мл', price: 1420 },
       ]
     },
-	{
+    {
       id: 'p69',
       brand: 'KISA CARE',
       category: 'Маски',
@@ -2839,20 +2666,20 @@ SHAMPOO Шампунь, що відновлює для
       name: `VITAEL DAMAGED HAIR RESTORING MASK Маска відновлююча для пошкодженного волосся `,
       shortDesc: `Глибоко відновлюючий спрей для пошкодженого волосся.`,
       fullDesc: `Переваги та особливості Vitalfarco Vitael Damaged Hair Restoring Mask:
-1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
+1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
 2. Забезпечує волоссю інтенсивне живлення, зволоження та регенерацію;
 3. Зміцнює структуру волосяного полотна;
 4. Робить волосся м'яким, сильним, блискучим і легким у догляді;
 5. Збагачений амінокислотами та мінеральними солями`,
-      usage: `Мій абсолютний фаворит! 💙 За 4 роки роботи — жодного негативного відгуку. Підійшла кожному, кому я її рекомендувала. Перевірена часом і любов’ю моїх клієнтів!s`,
-      image: 'images/photo_2026-12-02_23-59-12.jpg',
-      images: ['images/photo_2026-12-02_23-59-12.jpg'],
+      usage: `Мій абсолютний фаворит! 💙 За 4 роки роботи — жодного негативного відгуку. Підійшла кожному, кому я її рекомендувала. Перевірена часом і любов’ю моїх клієнтів!`,
+      image: 'images/photo_2026-12-04_21-52-23.jpg',
+      images: ['images/photo_2026-12-04_21-52-23.jpg'],
       variants: [
         { volume: '250 мл', price: 700 },
-		{ volume: '500 мл', price: 950 },
+        { volume: '500 мл', price: 950 },
       ]
     },
-	{
+    {
       id: 'p70',
       brand: 'Маски',
       category: 'Маски',
@@ -2863,21 +2690,15 @@ SHAMPOO Шампунь, що відновлює для
       name: `Milk smooth & shine Hair Mask Маска для волосся з молочними протеїнами`,
       shortDesc: `Термозахисний спрей з олією чіа до 230°C.`,
       fullDesc: `  `,
-      usage: ` 🤍Маска має дуже приємний аромат! ❤️
-
-Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує.
-
-Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується.
-
-А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
-      image: 'images/photo_2026-12-03_01-32-30.jpg',
-      images: ['images/photo_2026-12-03_01-32-30.jpg'],
+      usage: ` 🤍Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
+      image: 'images/photo_2026-12-04_21-42-31.jpg',
+      images: ['images/photo_2026-12-04_21-42-31.jpg'],
       variants: [
         { volume: '250 мл', price: 770 },
-		{ volume: '500 мл', price: 1390 },
+        { volume: '500 мл', price: 1390 },
       ]
     },
-	{
+    {
       id: 'p71',
       brand: 'Маски',
       category: 'Маски',
@@ -2888,21 +2709,15 @@ SHAMPOO Шампунь, що відновлює для
       name: `Mask de Nutricao High Nutrition Маска для сухого та пошкодженого волосся`,
       shortDesc: `Термозахисний спрей з олією чіа до 230°C.`,
       fullDesc: `  `,
-      usage: ` 🤍Маска має дуже приємний аромат! ❤️
-
-Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує.
-
-Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується.
-
-А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
+      usage: ` 🤍Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
       image: 'images/photo_2026-12-03_01-37-06.jpg',
       images: ['images/photo_2026-12-03_01-37-06.jpg'],
       variants: [
         { volume: '250 мл', price: 860 },
-		{ volume: '500 мл', price: 1580 },
+        { volume: '500 мл', price: 1580 },
       ]
     },
-	{
+    {
       id: 'p72',
       brand: 'KISA CARE',
       category: 'Маски',
@@ -2913,23 +2728,15 @@ SHAMPOO Шампунь, що відновлює для
       name: `Маска для відновлення волосся SOS-repair`,
       shortDesc: `Зволожуюча маска для м'якості та блиску волосся.`,
       fullDesc: `Інтенсивно зволожує волосся по довжині, допомагає зменшити сухість та пухнастість.`,
-      usage: `Цю маску можна використовувати і як кондиціонер після кожного миття, і як повноцінну маску — один раз на тиждень, залишаючи на 20 хвилин.
-
-Вона універсальна, підходить практично всім. Не обтяжує волосся, забезпечує легке зволоження та полегшує розчісування.
-
-За консистенцією вона середня, ближче до рідкої, тому чудово підходить для щоденного використання.
-
-Особливо рекомендую дівчатам, у яких від природи пряме або пористе волосся, а також тим, у кого волосся сильно плутається.
-
-Чудовий варіант на кожен день замість звичайного кондиціонера! ❤️`,
+      usage: `Цю маску можна використовувати і як кондиціонер після кожного миття, і як повноцінну маску — один раз на тиждень, залишаючи на 20 хвилин. Вона універсальна, підходить практично всім. Не обтяжує волосся, забезпечує легке зволоження та полегшує розчісування. За консистенцією вона середня, ближче до рідкої, тому чудово підходить для щоденного використання. Особливо рекомендую дівчатам, у яких від природи пряме або пористе волосся, а також тим, у кого волосся сильно плутається. Чудовий варіант на кожен день замість звичайного кондиціонера! ❤️`,
       image: 'images/photo_2026-12-03_01-38-38.jpg',
       images: ['images/photo_2026-12-03_01-38-38.jpg'],
       variants: [
         { volume: '250 мл', price: 780 },
-		{ volume: '1000 мл', price: 1800 },
+        { volume: '1000 мл', price: 1800 },
       ]
     },
-	{
+    {
       id: 'p73',
       brand: 'KISA CARE',
       category: 'Маски',
@@ -2940,30 +2747,22 @@ SHAMPOO Шампунь, що відновлює для
       name: `Колагенова розгладжуюча маска для волосся `,
       shortDesc: `Глибоко відновлюючий спрей для пошкодженого волосся.`,
       fullDesc: `Переваги та особливості Vitalfarco Vitael Damaged Hair Restoring Mask:
-1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
+1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
 2. Забезпечує волоссю інтенсивне живлення, зволоження та регенерацію;
 3. Зміцнює структуру волосяного полотна;
 4. Робить волосся м'яким, сильним, блискучим і легким у догляді;
 5. Збагачений амінокислотами та мінеральними солями`,
-      usage: `Якщо ви хочете отримати миттєвий ефект розгладження, ніби після кератину, але лише до наступного миття голови, ця маска саме для вас!
-
-Особливо рекомендую перед виходом на вулицю в холодну, вітряну погоду, коли волосся починає пушитися та втрачати гладкість.
-
-Маска максимально розгладжує волосся, прибирає пухнастість, дисциплінує його та надає ефекту, ніби ви щойно вийшли із салону.
-
-Також забезпечує інтенсивне поверхневе зволоження.
-
-Якщо ваша ціль — максимальна гладкість, слухняність і контроль пухнастості, обов’язково зверніть увагу на цю маску! ❤️`,
-      image: 'images/photo_2026-12-02_23-59-12.jpg',
-      images: ['images/photo_2026-12-02_23-59-12.jpg'],
+      usage: `Якщо ви хочете отримати миттєвий ефект розгладження, ніби після кератину, але лише до наступного миття голови, ця маска саме для вас! Особливо рекомендую перед виходом на вулицю в холодну, вітряну погоду, коли волосся починає пушитися та втрачати гладкість. Маска максимально розгладжує волосся, прибирає пухнастість, дисциплінує його та надає ефекту, ніби ви щойно вийшли із салону. Також забезпечує інтенсивне поверхневе зволоження. Якщо ваша ціль — максимальна гладкість, слухняність і контроль пухнастості, обов’язково зверніть увагу на цю маску! ❤️`,
+      image: 'images/photo_2026-12-04_22-00-46.jpg',
+      images: ['images/photo_2026-12-04_22-00-46.jpg'],
       variants: [
         { volume: '250 мл', price: 770 },
-		{ volume: '500 мл', price: 1480 },
-		{ volume: '1000 мл', price: 2860 },
+        { volume: '500 мл', price: 1480 },
+        { volume: '1000 мл', price: 2860 },
       ]
     },
-	 {
-      id: 'p7',
+    {
+      id: 'p74',
       brand: 'KISA CARE',
       category: 'Термозахист спрей',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
@@ -2973,18 +2772,7 @@ SHAMPOO Шампунь, що відновлює для
       name: `Ензимний пілінг для шкіри голови (професійний)`,
       shortDesc: `Термозахисний спрей з олією чіа до 230°C.`,
       fullDesc: `Термозахисний спрей для волосся 🤍 Захищає волосся під час гарячого укладання до 230°C, допомагає розгладити довжину, зволожує та додає шовковистого блиску. Підходить для щоденного використання та не обтяжує тонке волосся.`,
-      usage: `Подбайте про здоров’я шкіри голови — адже красиве та доглянуте волосся починається саме з правильного догляду за нею! ❤️
-
-Ензимний пілінг для домашнього використання.
-
-Особливо рекомендую звернути увагу на нього, якщо:
-
-• у вас швидко жирніє шкіра голови — для регулярного догляду та профілактики;
-• спостерігається посилене випадіння волосся;
-• хочете підтримати здоров’я шкіри голови під час відрощування волосся;
-• є лупа або свербіж шкіри голови.
-
-Важливо! Перед використанням краще проконсультуватися зі своїм майстром або трихологом, щоб переконатися, що цей пілінг підходить саме вашому типу та стану шкіри голови.`,
+      usage: `Подбайте про здоров’я шкіри голови — адже красиве та доглянуте волосся починається саме з правильного догляду за нею! ❤️ Ензимний пілінг для домашнього використання. Особливо рекомендую звернути на нього увагу, якщо: • у вас швидко жирніє шкіра голови — для регулярного догляду та профілактики; • спостерігається посилене випадіння волосся; • хочете підтримати здоров’я шкіри голови під час відрощування волосся; • є лупа або свербіж шкіри голови. Важливо! Перед використанням краще проконсультуватися зі своїм майстром або трихологом, щоб переконатися, що цей пілінг підходить саме вашому типу та стану шкіри голови.`,
       image: 'images/photo_2026-12-03_01-42-23.jpg',
       images: ['images/photo_2026-12-03_01-42-23.jpg'],
       variants: [
@@ -2992,7 +2780,6 @@ SHAMPOO Шампунь, що відновлює для
       ]
     },
   ];
- 
 
   const selectedVariants = {};
   products.forEach(p => selectedVariants[p.id] = 0);
@@ -3000,7 +2787,6 @@ SHAMPOO Шампунь, що відновлює для
   let cart = JSON.parse(localStorage.getItem('hair_site_cart') || '[]');
   let prevCartCount = cart.reduce((sum, i) => sum + i.qty, 0);
   let currentNav = 'all';
-  let currentQuick = 'all';
   let activeCategoryFilter = '';
   let isCatalogSidebarVisible = false;
   let isReviewsViewActive = false;
@@ -3039,7 +2825,7 @@ SHAMPOO Шампунь, що відновлює для
     `).join('');
   }
 
-    function syncPriceImages() {
+  function syncPriceImages() {
     const grid = document.getElementById('priceGrid');
     if (!grid) return;
     grid.innerHTML = PRICE_SHEET_IMAGES
@@ -3159,24 +2945,8 @@ SHAMPOO Шампунь, що відновлює для
   function filterCategoryWithHair(categoryName, hairVal) {
     resetFilters(false);
     activeCategoryFilter = categoryName;
-    currentQuick = `cat-${categoryName}`;
     const hairCb = document.querySelector(`input[name="hairType"][value="${hairVal}"]`);
     if (hairCb) hairCb.checked = true;
-    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.quick === currentQuick);
-    });
-    renderProducts();
-  }
-
-  function filterCategoryWithScalp(categoryName, scalpVal) {
-    resetFilters(false);
-    activeCategoryFilter = categoryName;
-    currentQuick = `cat-${categoryName}`;
-    const scalpCb = document.querySelector(`input[name="scalp"][value="${scalpVal}"]`);
-    if (scalpCb) scalpCb.checked = true;
-    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.quick === currentQuick);
-    });
     renderProducts();
   }
 
@@ -3208,54 +2978,6 @@ SHAMPOO Шампунь, що відновлює для
     }
   }
 
-  function applyQuickFilter(quickKey) {
-    if (currentQuick === quickKey) {
-      currentQuick = 'all';
-    } else {
-      currentQuick = quickKey;
-    }
-    activeCategoryFilter = '';
-    const saleCb = document.getElementById('saleOnlyFilter');
-    if (saleCb) saleCb.checked = (currentQuick === 'sale');
-
-    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.quick === currentQuick);
-    });
-    renderProducts();
-  }
-
-  function applyQuickCategoryChip(categoryName) {
-    const key = `cat-${categoryName}`;
-    if (currentQuick === key) {
-      currentQuick = 'all';
-      activeCategoryFilter = '';
-    } else {
-      currentQuick = key;
-      activeCategoryFilter = categoryName;
-    }
-    const saleCb = document.getElementById('saleOnlyFilter');
-    if (saleCb) saleCb.checked = false;
-
-    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.quick === currentQuick);
-    });
-    renderProducts();
-  }
-
-  function syncQuickChips() {
-    const saleCb = document.getElementById('saleOnlyFilter');
-    const saleOnly = saleCb ? saleCb.checked : false;
-    if (saleOnly) {
-      currentQuick = 'sale';
-      activeCategoryFilter = '';
-    } else if (currentQuick === 'sale') {
-      currentQuick = 'all';
-    }
-    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.quick === currentQuick);
-    });
-  }
-
   function getProductImages(product) {
     if (Array.isArray(product.images) && product.images.length) {
       return product.images.map(s => s.trim()).filter(Boolean);
@@ -3265,20 +2987,6 @@ SHAMPOO Шампунь, що відновлює для
 
   function hasDiscount(product) {
     return product.variants.some(v => v.oldPrice && v.oldPrice > v.price);
-  }
-
-  function renderBrandFilters() {
-    const container = document.getElementById('brandFilters');
-    const counts = {};
-    products.forEach(p => { counts[p.brand] = (counts[p.brand] || 0) + 1; });
-    container.innerHTML = Object.keys(counts).map(brand => `
-      <label>
-        <span class="label-left">
-          <input type="checkbox" name="brand" value="${brand}" onchange="renderProducts()"> ${brand}
-        </span>
-        <span class="filter-count">${counts[brand]}</span>
-      </label>
-    `).join('');
   }
 
   function toggleMobileFilters() {
@@ -3300,10 +3008,6 @@ SHAMPOO Шампунь, що відновлює для
   function filterByCategory(categoryName) {
     resetFilters(false);
     activeCategoryFilter = categoryName;
-    currentQuick = `cat-${categoryName}`;
-    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.quick === currentQuick);
-    });
     renderProducts();
   }
 
@@ -3333,8 +3037,6 @@ SHAMPOO Шампунь, що відновлює для
     document.getElementById('mobileSearchInput').value = '';
     document.getElementById('sortSelect').value = 'default';
     activeCategoryFilter = '';
-    currentQuick = 'all';
-    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => btn.classList.remove('active'));
     if (resetNav) {
       currentNav = 'all';
       document.querySelectorAll('#topNav a[data-nav], #mobileMenuLinks a[data-nav]').forEach(a => a.classList.remove('active'));
@@ -3355,7 +3057,6 @@ SHAMPOO Шампунь, що відновлює для
     const resultsBar = document.getElementById('resultsCount');
     const query = document.getElementById('mobileSearchInput').value.trim().toLowerCase();
     const saleOnly = document.getElementById('saleOnlyFilter').checked;
-    const brands = getCheckedValues('brand');
     const hairs = getCheckedValues('hairType');
     const scalps = getCheckedValues('scalp');
     const sortBy = document.getElementById('sortSelect').value;
@@ -3366,17 +3067,8 @@ SHAMPOO Шампунь, що відновлює для
       if (saleOnly && !hasDiscount(p)) return false;
       if (activeCategoryFilter && p.category.trim().toLowerCase() !== activeCategoryFilter.trim().toLowerCase()) return false;
 
-      if (currentQuick === 'hydration') {
-        const hayQuick = `${p.badge} ${p.name} ${p.shortDesc} ${p.fullDesc}`.toLowerCase();
-        if (!hayQuick.includes('зволож')) return false;
-      } else if (currentQuick === 'recovery') {
-        const hayQuick = `${p.badge} ${p.name} ${p.shortDesc} ${p.fullDesc} ${p.hairType.join(' ')}`.toLowerCase();
-        if (!hayQuick.includes('віднов') && !hayQuick.includes('пошкодж') && !hayQuick.includes('зміцн') && !hayQuick.includes('ріст')) return false;
-      }
-
-      if (brands.length && !brands.includes(p.brand)) return false;
-      if (hairs.length && !hairs.some(h => p.hairType.includes(h))) return false;
-      if (scalps.length && !scalps.some(s => p.scalp.includes(s))) return false;
+      if (hairs.length && (!p.hairType || !hairs.some(h => p.hairType.includes(h)))) return false;
+      if (scalps.length && (!p.scalp || !scalps.some(s => p.scalp.includes(s)))) return false;
       if (query) {
         const hay = `${p.name} ${p.brand} ${p.category} ${p.shortDesc} ${p.fullDesc} ${p.usage}`.toLowerCase();
         if (!hay.includes(query)) return false;
@@ -3715,7 +3407,6 @@ SHAMPOO Шампунь, що відновлює для
     const rawView = params.get('view');
     const mode = rawView === 'catalog' ? 'catalog' : rawView === 'reviews' ? 'reviews' : rawView === 'price' ? 'price' : 'home';
     applyViewMode(mode);
-    renderBrandFilters();
     loadDeliveryInfo();
 
     const pendingCat = sessionStorage.getItem('pending_category');
